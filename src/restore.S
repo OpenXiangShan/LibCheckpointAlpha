@@ -37,6 +37,9 @@ get_restorer_entry_pc:
   .section ".restore.code","ax",@progbits
   .globl boot_decide_vector
 boot_decide_vector:
+#ifdef CPU_NHV50
+  csrsi 0x744, 8  # mnstatus.NMIE is clear at reset
+#endif
   la s0, read_complete_flag #load read complete flag address
   ld t1, (s0)
   li t2, COMPLETE_FLAG
@@ -105,6 +108,9 @@ restore_csr_vector:
   jal ra, get_restorer_entry_pc
   add t0, t0, s1
   CSRS(CSRS_RESTORE)
+#ifdef CPU_NHV50
+  CSRS_RESTORE(stimecmp, 0x14d)
+#endif
 
 hext_csr_restore:
   csrr t0, misa

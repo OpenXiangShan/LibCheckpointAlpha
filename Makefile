@@ -23,6 +23,12 @@ else
 	BUILD_DIR = $(WORK_DIR)/build
 endif
 
+ifeq ($(MAKECMDGOALS),nhv50)
+CFLAGS += -DCPU_NHV50
+OBJ_DIR ?= $(BUILD_DIR)/obj-nhv50
+BINARY ?= $(BUILD_DIR)/gcpt-nhv50
+endif
+
 OBJ_DIR ?= $(BUILD_DIR)/obj
 BINARY ?= $(BUILD_DIR)/$(NAME)
 
@@ -73,7 +79,8 @@ $(BINARY): $(OBJS)
 
 app: $(BINARY)
 nutshell: app
+nhv50: app
 
-.PHONY: app nutshell clean
+.PHONY: app nutshell nhv50 clean
 clean:
 	-rm -rf $(BUILD_DIR)
