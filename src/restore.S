@@ -199,6 +199,11 @@ restore_float_vector:
   fld f29, (29*8)(sp)
   fld f30, (30*8)(sp)
   fld f31, (31*8)(sp)
+  # Loading FPRs dirties FS. Restore the original status before returning.
+  li t0, CSR_REG_CPT_ADDR
+  jal ra, get_restorer_entry_pc
+  add t0, t0, s1
+  CSRS_RESTORE(mstatus, 0x300)
 
 #endif
 restore_int_vector:
