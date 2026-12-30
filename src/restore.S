@@ -30,8 +30,8 @@ restorer_size_location:
   .section ".restore.location","ax",@progbits
 get_restorer_entry_pc:
   auipc s1, 0
-  li t1, 0x10
-  sub s1, s1, t1
+  # The CLINT restore code keeps the checkpoint field offset in t1.
+  addi s1, s1, -0x10
   jalr x0, 0(ra)
 
   .section ".restore.code","ax",@progbits
