@@ -37,11 +37,11 @@
   f(mie        , 0x304) f(mtvec      , 0x305) f(mcounteren , 0x306) \
   f(mscratch   , 0x340) f(mepc       , 0x341) f(mcause     , 0x342) \
   f(mtval      , 0x343) f(mip        , 0x344) \
-  f(pmpcfg0    , 0x3a0) f(pmpcfg2    , 0x3a2) \
   f(pmpaddr0   , 0x3b0) f(pmpaddr1   , 0x3b1) f(pmpaddr2   , 0x3b2) f(pmpaddr3   , 0x3b3) \
   f(pmpaddr4   , 0x3b4) f(pmpaddr5   , 0x3b5) f(pmpaddr6   , 0x3b6) f(pmpaddr7   , 0x3b7) \
   f(pmpaddr8   , 0x3b8) f(pmpaddr9   , 0x3b9) f(pmpaddr10  , 0x3ba) f(pmpaddr11  , 0x3bb) \
   f(pmpaddr12  , 0x3bc) f(pmpaddr13  , 0x3bd) f(pmpaddr14  , 0x3be) f(pmpaddr15  , 0x3bf) \
+  f(pmpcfg0    , 0x3a0) f(pmpcfg2    , 0x3a2) \
   f(stvec      , 0x105) f(scounteren , 0x106) \
   f(sscratch   , 0x140) f(sepc       , 0x141) f(scause     , 0x142) \
   f(stval      , 0x143) \
@@ -59,7 +59,7 @@
   f(htval      , 0x643) f(hip        , 0x644) f(hvip       , 0x645) \
   f(htinst     , 0x64A) f(henvcfg    , 0x60A) \
   f(hstateen0  , 0x60c) f(hstateen1  , 0x60d) f(hstateen2  , 0x60e) f(hstateen3  , 0x60f) \
-  f(hgatp      , 0x680) \
+  f(hgatp      , 0x680) f(htimedelta , 0x605) \
   f(vsstatus   , 0x200) f(vstvec     , 0x205) \
   f(vsscratch  , 0x240) f(vsepc      , 0x241) f(vscause    , 0x242) \
   f(vstval     , 0x243) f(vsip       , 0x244) f(vsatp      , 0x280) \
@@ -158,6 +158,8 @@
   vl1re64.v v30, (sp); \
   addi sp,sp,16;\
   vl1re64.v v31, (sp); \
+  f(vcsr, 0x00f); \
+  f(vstart, 0x008); \
   csrw CSR_MSTATUS, t3; \
 
 #endif // CPU_NUTSHELL

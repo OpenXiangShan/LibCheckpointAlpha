@@ -105,6 +105,12 @@ restore_csr_vector:
   jal ra, get_restorer_entry_pc
   add t0, t0, s1
   CSRS(CSRS_RESTORE)
+#ifndef CPU_NUTSHELL
+  # Only access Sstc when the target retained menvcfg.STCE.
+  csrr t1, 0x30a
+  bgez t1, 1f
+  CSRS_RESTORE(stimecmp, 0x14d)
+1:
 
 hext_csr_restore:
   csrr t0, misa
@@ -115,6 +121,11 @@ hext_csr_restore:
   jal ra, get_restorer_entry_pc
   add t0, t0, s1
   HCSRS(CSRS_RESTORE)
+  # Only access Sstc when the target retained menvcfg.STCE.
+  csrr t1, 0x30a
+  bgez t1, 1f
+  CSRS_RESTORE(vstimecmp, 0x24d)
+1:
 
 vext_restore:
   csrr t0, misa
@@ -126,6 +137,7 @@ vext_restore:
   jal ra, get_restorer_entry_pc
   add t0, t0, s1
 
+#endif
 normal_csr_restore:
   li t0, MSTATUS_MPP # MPP is M
   li s2, MODE_CPT_ADDR
@@ -199,6 +211,11 @@ restore_float_vector:
   fld f29, (29*8)(sp)
   fld f30, (30*8)(sp)
   fld f31, (31*8)(sp)
+  # Loading FPRs dirties FS. Restore the original status before returning.
+  li t0, CSR_REG_CPT_ADDR
+  jal ra, get_restorer_entry_pc
+  add t0, t0, s1
+  CSRS_RESTORE(mstatus, 0x300)
 
 #endif
 restore_int_vector:
